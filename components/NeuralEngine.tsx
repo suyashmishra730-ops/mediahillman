@@ -141,7 +141,7 @@ const NeuralEngine: React.FC = () => {
                     onMouseMove={handleMouseMove}
                     onMouseEnter={() => setIsHovering(true)}
                     onMouseLeave={() => setIsHovering(false)}
-                    className="flashlight-card group relative aspect-[4/3] md:aspect-square lg:aspect-[5/4] bg-[#0A0A0A] border border-white/10 rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-[0_0_50px_rgba(0,255,163,0.15)] hover:border-brand-green/30"
+                    className="flashlight-card group relative aspect-[4/5] md:aspect-square lg:aspect-[5/4] bg-[#0A0A0A] border border-white/10 rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-[0_0_50px_rgba(0,255,163,0.15)] hover:border-brand-green/30"
                 >
                     {/* Flashlight Layers */}
                     <div className="flashlight-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -152,7 +152,7 @@ const NeuralEngine: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-50 pointer-events-none"></div>
 
                     {/* Card Content - Rotates */}
-                    <div className="relative h-full w-full p-8 md:p-12 flex flex-col justify-between">
+                    <div className="relative h-full w-full p-6 md:p-12 flex flex-col justify-between">
                         
                         {/* Header of Card */}
                         <div className="flex justify-between items-start z-10">
@@ -181,13 +181,13 @@ const NeuralEngine: React.FC = () => {
                                     <div className={`mb-6 p-4 rounded-full bg-white/5 border border-white/10 backdrop-blur-md ${stat.color}`}>
                                         <iconify-icon icon={stat.icon} width="48"></iconify-icon>
                                     </div>
-                                    <h3 className="text-6xl md:text-8xl font-sans font-light text-white tracking-tighter mb-2">
+                                    <h3 className="text-5xl md:text-8xl font-sans font-light text-white tracking-tighter mb-2">
                                         {stat.value}
                                     </h3>
                                     <p className="font-mono text-brand-green tracking-[0.2em] uppercase text-sm md:text-base mb-6">
                                         {stat.label}
                                     </p>
-                                    <p className="text-gray-400 max-w-xs mx-auto leading-relaxed">
+                                    <p className="text-gray-400 max-w-xs mx-auto leading-relaxed text-sm md:text-base">
                                         {stat.description}
                                     </p>
                                 </div>

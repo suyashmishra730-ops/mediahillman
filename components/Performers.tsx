@@ -41,9 +41,14 @@ const Performers: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
+      // PERF: Disable parallax on mobile to prevent scroll jank
+      if (window.innerWidth < 768) return; 
+      
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
+      
+      // Only calculate when visible
       if (rect.top < viewportHeight + 200 && rect.bottom > -200) {
         const yPos = rect.top * 0.15; 
         sectionRef.current.style.setProperty('--parallax-y', `${yPos}px`);
@@ -61,11 +66,11 @@ const Performers: React.FC = () => {
         className="relative w-full py-24 md:py-32 container mx-auto px-4 md:px-8 z-20"
     >
       
-      {/* Decorative Vertical Lines */}
-      <div className="absolute inset-y-0 left-4 md:left-8 border-l border-white/5 pointer-events-none"></div>
-      <div className="absolute inset-y-0 right-4 md:right-8 border-r border-white/5 pointer-events-none"></div>
+      {/* Decorative Vertical Lines - Hidden on mobile to reduce noise */}
+      <div className="hidden md:block absolute inset-y-0 left-4 md:left-8 border-l border-white/5 pointer-events-none"></div>
+      <div className="hidden md:block absolute inset-y-0 right-4 md:right-8 border-r border-white/5 pointer-events-none"></div>
 
-      {/* Text Content - Simplified */}
+      {/* Text Content */}
       <div className="max-w-4xl mb-16 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both]" style={{ animationDelay: '0.1s' }}>
         <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
           The Proof Is In The Playback. <br />
@@ -76,15 +81,15 @@ const Performers: React.FC = () => {
         </p>
       </div>
 
-      {/* Holographic Reel Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+      {/* Holographic Reel Grid - Horizontal Scroll on Mobile */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible">
         
         {/* REEL 01: Happy New Year */}
         <a 
             href="https://www.instagram.com/p/DS7meLMDkCe/" 
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
+            className="group relative flex-shrink-0 w-[80vw] md:w-auto snap-center aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
             style={{ animationDelay: '0.3s' }}
         >
             <div className="absolute top-4 left-4 z-20 font-mono text-xs text-white/60 group-hover:text-brand-green transition-colors font-bold tracking-widest drop-shadow-md">01</div>
@@ -130,7 +135,7 @@ const Performers: React.FC = () => {
             href="https://www.instagram.com/p/DSLNQrcDyd8/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
+            className="group relative flex-shrink-0 w-[80vw] md:w-auto snap-center aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
             style={{ animationDelay: '0.4s' }}
         >
             <div className="absolute top-4 left-4 z-20 font-mono text-xs text-white/60 group-hover:text-brand-green transition-colors font-bold tracking-widest drop-shadow-md">02</div>
@@ -176,7 +181,7 @@ const Performers: React.FC = () => {
             href="https://www.instagram.com/reel/DNmwDWzsXXL/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
+            className="group relative flex-shrink-0 w-[80vw] md:w-auto snap-center aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
             style={{ animationDelay: '0.5s' }}
         >
             <div className="absolute top-4 left-4 z-20 font-mono text-xs text-white/60 group-hover:text-brand-green transition-colors font-bold tracking-widest drop-shadow-md">03</div>
@@ -227,7 +232,7 @@ const Performers: React.FC = () => {
             href="https://www.instagram.com/clearskyresorts/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
+            className="group relative flex-shrink-0 w-[80vw] md:w-auto snap-center aspect-[9/16] overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 opacity-0 animate-[fade-in-up-blur_0.8s_cubic-bezier(0.2,0.8,0.2,1)_both] hover:border-brand-green/50 hover:scale-[1.02] hover:shadow-[0_10px_40px_-10px_rgba(0,255,163,0.2)] transition-all duration-500 ease-out cursor-pointer"
             style={{ animationDelay: '0.6s' }}
         >
             <div className="absolute top-4 left-4 z-20 font-mono text-xs text-white/60 group-hover:text-brand-green transition-colors font-bold tracking-widest drop-shadow-md">04</div>

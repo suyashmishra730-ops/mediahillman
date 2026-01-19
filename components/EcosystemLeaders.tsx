@@ -16,17 +16,17 @@ interface LeaderProps {
 const LeaderCard: React.FC<LeaderProps> = ({ name, role, stat, statLabel, image, size, delay, badge, imagePosition = "object-center", link = "#" }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Size Classes
+  // Size Classes - Mobile is now handled via container styling, sizes apply to Desktop Grid
   const sizeClasses = {
-    tall: "md:col-span-1 md:row-span-2 aspect-[3/4] md:aspect-auto", // Tall on desktop
-    wide: "md:col-span-2 aspect-[16/9]",                             // Wide - Adjusted to 16/9 for better framing
-    square: "md:col-span-1 aspect-square"                           // Square
+    tall: "md:col-span-1 md:row-span-2 aspect-[3/4] md:aspect-auto h-[400px] md:h-auto", 
+    wide: "md:col-span-2 aspect-[16/9] h-[300px] md:h-auto",                             
+    square: "md:col-span-1 aspect-square h-[300px] md:h-auto"                           
   };
 
   return (
     <a 
       href={link}
-      className={`group relative rounded-3xl overflow-hidden border border-white/10 bg-[#0A0A0A] ${sizeClasses[size]} transition-all duration-500 hover:border-brand-green/50 hover:shadow-[0_0_30px_rgba(0,255,163,0.15)] block cursor-pointer`}
+      className={`group relative rounded-3xl overflow-hidden border border-white/10 bg-[#0A0A0A] ${sizeClasses[size]} transition-all duration-500 hover:border-brand-green/50 hover:shadow-[0_0_30px_rgba(0,255,163,0.15)] block cursor-pointer flex-shrink-0 w-[85vw] md:w-auto snap-center`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -134,8 +134,8 @@ const EcosystemLeaders: React.FC = () => {
         </div>
       </div>
 
-      {/* THE BENTO GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-fr">
+      {/* THE BENTO GRID (Horizontal Scroll on Mobile, Grid on Desktop) */}
+      <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-6 pb-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
         
         {/* 1. THE TITAN (Left Column, Tall) - Sondra Gorham */}
         <LeaderCard 
@@ -148,7 +148,7 @@ const EcosystemLeaders: React.FC = () => {
             delay="0ms"
             badge="Top 0.1% Creator"
             imagePosition="object-top"
-            link="#" // Add actual link here
+            link="#" 
         />
 
         {/* 2. THE MOGUL (Top Right, Wide) - Braden Blacker */}
@@ -162,7 +162,7 @@ const EcosystemLeaders: React.FC = () => {
             delay="0ms"
             badge="Ecosystem Partner"
             imagePosition="object-top"
-            link="#" // Add actual link here
+            link="#" 
         />
 
         {/* 3. THE VIRAL KING (Bottom Right, Wide) - Jason Ellinger */}
@@ -175,7 +175,7 @@ const EcosystemLeaders: React.FC = () => {
             size="wide"
             delay="0ms"
             imagePosition="object-top"
-            link="#" // Add actual link here
+            link="#" 
         />
 
       </div>

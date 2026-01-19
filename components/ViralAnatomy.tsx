@@ -49,9 +49,10 @@ const ViralAnatomy: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Scroll Logic for Horizontal Movement
+  // Scroll Logic for Horizontal Movement (Desktop Only)
   useEffect(() => {
     const handleScroll = () => {
+      if (window.innerWidth < 768) return; // Disable sticky calculation on mobile
       if (!targetRef.current || !stickyRef.current) return;
       
       const { top } = targetRef.current.getBoundingClientRect();
@@ -75,6 +76,7 @@ const ViralAnatomy: React.FC = () => {
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (window.innerWidth < 768) return;
     const cards = document.querySelectorAll('.flashlight-card');
     cards.forEach((card) => {
       const rect = (card as HTMLElement).getBoundingClientRect();
@@ -88,9 +90,9 @@ const ViralAnatomy: React.FC = () => {
   const translateX = -(scrollProgress * ((steps.length - 1) * 100));
 
   return (
-    <section className="relative w-full bg-[#050505]">
+    <section className="relative w-full bg-[#050505] overflow-hidden">
         
-        {/* --- PART 1: HEADER & STATS (Screenshot Replica) --- */}
+        {/* --- PART 1: HEADER & STATS --- */}
         <div className="relative pt-24 pb-12 md:pt-32 md:pb-24 container mx-auto px-4 md:px-8 z-20">
             
             {/* Stats Row */}
@@ -103,7 +105,7 @@ const ViralAnatomy: React.FC = () => {
                 <div className="absolute bottom-[-100px] left-1/4 w-1/2 h-[200px] bg-amber-500/5 blur-[80px] rounded-full pointer-events-none mix-blend-screen"></div>
 
                 {/* Stat 1 */}
-                <div className="py-8 md:py-12 px-6 flex flex-col items-start border-white/10 md:border-r relative group">
+                <div className="py-8 md:py-12 px-6 flex flex-col items-start border-b md:border-b-0 border-white/10 md:border-r relative group">
                     <span className="text-4xl md:text-5xl lg:text-6xl font-sans font-light text-white mb-3 tracking-tighter group-hover:text-brand-green transition-colors duration-500">+400%</span>
                     <span className="text-xs font-mono tracking-[0.2em] text-gray-500 uppercase flex items-center gap-2">
                         Reach Lift
@@ -112,7 +114,7 @@ const ViralAnatomy: React.FC = () => {
                 </div>
 
                 {/* Stat 2 */}
-                <div className="py-8 md:py-12 px-6 flex flex-col items-start border-white/10 md:border-r relative group">
+                <div className="py-8 md:py-12 px-6 flex flex-col items-start border-b md:border-b-0 border-white/10 md:border-r relative group">
                     <span className="text-4xl md:text-5xl lg:text-6xl font-sans font-light text-white mb-3 tracking-tighter group-hover:text-brand-green transition-colors duration-500">12.5k</span>
                     <span className="text-xs font-mono tracking-[0.2em] text-gray-500 uppercase flex items-center gap-2">
                         Leads Generated
@@ -121,7 +123,7 @@ const ViralAnatomy: React.FC = () => {
                 </div>
 
                 {/* Stat 3 */}
-                <div className="py-8 md:py-12 px-6 flex flex-col items-start border-white/10 relative group">
+                <div className="py-8 md:py-12 px-6 flex flex-col items-start relative group">
                     <span className="text-4xl md:text-5xl lg:text-6xl font-sans font-light text-white mb-3 tracking-tighter group-hover:text-brand-green transition-colors duration-500">10x</span>
                     <span className="text-xs font-mono tracking-[0.2em] text-gray-500 uppercase flex items-center gap-2">
                         Execution Speed
@@ -162,10 +164,35 @@ const ViralAnatomy: React.FC = () => {
             </div>
         </div>
 
-        {/* --- PART 2: THE ANATOMY (Sticky Scroll) --- */}
+        {/* --- PART 2: THE ANATOMY (Responsive) --- */}
+        
+        {/* MOBILE: Horizontal Swipe (Native Feel) */}
+        <div className="block md:hidden w-full pb-20 px-4 overflow-x-auto snap-x snap-mandatory flex gap-4">
+             {steps.map((step) => (
+                <div key={step.id} className="snap-center flex-shrink-0 w-[85vw] bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 flex flex-col gap-6">
+                     <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-white/5">
+                         <img src={step.image} alt={step.title} className="absolute inset-0 w-full h-full object-cover" />
+                         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                     </div>
+                     <div>
+                         <div className="text-[10px] font-mono text-brand-green tracking-[0.2em] uppercase mb-2">{step.subtitle}</div>
+                         <h3 className="text-3xl font-serif text-white mb-4">{step.title}</h3>
+                         <p className="text-gray-400 text-sm leading-relaxed mb-6">{step.desc}</p>
+                         <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10">
+                            <iconify-icon icon="solar:chart-square-bold" className="text-brand-green text-sm"></iconify-icon>
+                            <span className="font-mono text-white tracking-widest text-xs uppercase">{step.stat}</span>
+                        </div>
+                     </div>
+                </div>
+             ))}
+             {/* Spacer for right padding */}
+             <div className="snap-center w-4 flex-shrink-0"></div>
+        </div>
+
+        {/* DESKTOP: Sticky Horizontal Scroll */}
         <div 
             ref={targetRef} 
-            className="relative w-full z-30"
+            className="hidden md:block relative w-full z-30"
             style={{ height: `${steps.length * 100}vh` }}
         >
             <div 

@@ -93,9 +93,9 @@ const ProofSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {stats.map((stat, idx) => (
                         <div key={idx} className="flashlight-card relative group p-8 rounded-2xl bg-[#0A0A0A] border border-white/10 hover:border-brand-green/30 transition-all duration-300 overflow-hidden">
-                             {/* Flashlight Overlay */}
-                            <div className="flashlight-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                            <div className="flashlight-border opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none absolute inset-0 rounded-2xl p-[1px]"></div>
+                             {/* Flashlight Overlay - Visible on mobile default (opacity-30), full on hover */}
+                            <div className="flashlight-overlay absolute inset-0 opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                            <div className="flashlight-border opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none absolute inset-0 rounded-2xl p-[1px]"></div>
                             
                             <div className="relative z-10">
                                 <div className="flex items-start justify-between mb-6">

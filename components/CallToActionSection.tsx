@@ -76,7 +76,7 @@ const CallToActionSection: React.FC = () => {
             </div>
 
             {/* Right Visual - Video Call Simulation (Enhanced Blend) */}
-            <div className="flex-1 w-full h-full min-h-[500px] relative overflow-hidden flex items-center justify-center p-8 lg:p-0">
+            <div className="flex-1 w-full h-[400px] lg:h-auto min-h-[400px] lg:min-h-[500px] relative overflow-hidden flex items-center justify-center p-8 lg:p-0">
                 
                 {/* Background Mask for blending */}
                 <div className="absolute inset-0 bg-gradient-to-l from-black via-transparent to-black lg:to-transparent z-0"></div>
@@ -119,7 +119,7 @@ const CallToActionSection: React.FC = () => {
                     </div>
 
                     {/* PiP (User) */}
-                    <div className="absolute bottom-24 right-4 w-28 h-36 bg-neutral-900 rounded-xl border border-white/20 shadow-xl overflow-hidden group-hover:border-brand-green/50 transition-colors">
+                    <div className="absolute bottom-24 right-4 w-20 h-28 md:w-28 md:h-36 bg-neutral-900 rounded-xl border border-white/20 shadow-xl overflow-hidden group-hover:border-brand-green/50 transition-colors">
                         <img 
                             src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80" 
                             alt="You" 

@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import LogoTicker from './components/LogoTicker';
 import Performers from './components/Performers';
 import CaseStudySection from './components/CaseStudySection';
+import TrustScrollSection from './components/TrustScrollSection';
 import NeuralEngine from './components/NeuralEngine';
 import ProofSection from './components/ProofSection';
 import EcosystemLeaders from './components/EcosystemLeaders';
@@ -19,16 +20,15 @@ const App: React.FC = () => {
     <div className="relative min-h-screen w-full bg-brand-dark selection:bg-brand-green/30 selection:text-white">
       {/* Background Layer */}
       <GridBackground />
-      
       {/* Foreground Content */}
       <div className="relative z-10 flex flex-col">
         <Navbar />
-        
         <main className="flex-grow flex flex-col">
           <Hero />
           <LogoTicker />
           <Performers />
           <CaseStudySection />
+          <TrustScrollSection />
           <NeuralEngine />
           <ProofSection />
           <EcosystemLeaders />
